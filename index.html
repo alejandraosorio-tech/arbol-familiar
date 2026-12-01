@@ -41,10 +41,10 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.45;
-    padding-bottom: 84px; /* Espacio para barra inferior fija */
+    padding-bottom: 84px;
   }
 
-  /* CABECERA MINIMALISTA (Deja el 85% de pantalla libre) */
+  /* CABECERA MINIMALISTA */
   header {
     position: sticky;
     top: 0;
@@ -108,7 +108,6 @@
     gap: 5px;
   }
 
-  /* CONTENEDOR PRINCIPAL */
   main {
     max-width: 1100px;
     margin: 0 auto;
@@ -117,7 +116,7 @@
   .view-section { display: none; }
   .view-section.active { display: block; }
 
-  /* BARRA DE NAVEGACIÓN INFERIOR FIJA (ESTILO APP MÓVIL CLARA) */
+  /* BARRA DE NAVEGACIÓN INFERIOR FIJA */
   .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -200,6 +199,7 @@
   .f-chip[data-f="materna"].active { background: var(--materna); border-color: var(--materna); }
   .f-chip[data-f="paterna"].active { background: var(--paterna); border-color: var(--paterna); }
   .f-chip[data-f="nonacido"].active,
+  .f-chip[data-f="infancia"].active,
   .f-chip[data-f="trauma"].active { background: var(--trauma); border-color: var(--trauma); }
 
   .lineage-grid {
@@ -302,7 +302,7 @@
   }
   .kids-box.hidden { display: none; }
 
-  /* VISTA 2: MAPA ÁRBOL LEGIBLE EN MÓVIL (CON ENFOQUE POR LINAJE Y ZOOM REAL) */
+  /* VISTA 2: MAPA ÁRBOL LEGIBLE */
   .map-top-bar {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -328,16 +328,8 @@
     cursor: pointer;
     text-align: center;
   }
-  .lin-sw-btn.active.materna {
-    background: var(--materna);
-    color: #fff;
-    border-color: var(--materna);
-  }
-  .lin-sw-btn.active.paterna {
-    background: var(--paterna);
-    color: #fff;
-    border-color: var(--paterna);
-  }
+  .lin-sw-btn.active.materna { background: var(--materna); color: #fff; border-color: var(--materna); }
+  .lin-sw-btn.active.paterna { background: var(--paterna); color: #fff; border-color: var(--paterna); }
 
   .map-tools-row {
     display: flex;
@@ -375,33 +367,19 @@
     cursor: grab;
   }
   .map-viewport:active { cursor: grabbing; }
-  #svgStage {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform-origin: 0 0;
-    will-change: transform;
-  }
+  #svgStage { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
   .floating-tip {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.85);
-    color: #fff;
-    font-size: 11px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    pointer-events: none;
-    white-space: nowrap;
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 11px;
+    padding: 6px 12px; border-radius: 999px; pointer-events: none; white-space: nowrap;
   }
 
-  /* VISTA 3: RESUMEN SISTÉMICO / DASHBOARD */
+  /* VISTA 3: RESUMEN EN ESCALA POR LINAJE */
   .kpi-row {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   @media (min-width: 768px) {
     .kpi-row { grid-template-columns: repeat(4, 1fr); }
@@ -410,30 +388,99 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 14px;
+    padding: 13px;
   }
-  .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0; }
-  .kpi-hint { font-size: 11px; color: var(--muted); }
+  .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+  .kpi-val { font-size: 24px; font-weight: 800; margin: 4px 0; }
+  .kpi-hint { font-size: 11px; color: var(--muted); line-height: 1.35; }
 
-  .panel-box {
+  .scale-section {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 14px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
   }
-  .panel-box h3 { margin: 0 0 12px; font-size: 15px; }
-  table.clean-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  table.clean-table th, table.clean-table td {
-    padding: 9px 6px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
+  .scale-header {
+    padding: 15px 16px;
+    color: #fff;
   }
-  table.clean-table th { font-size: 11px; color: var(--muted); background: var(--surface-2); }
-  .r-num { text-align: right !important; font-weight: 700; }
+  .scale-header.paterna { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+  .scale-header.materna { background: linear-gradient(135deg, #065f46, #059669); }
+  .scale-header h3 { margin: 0; font-size: 16px; }
+  .scale-header p { margin: 3px 0 0; font-size: 12px; opacity: 0.92; }
 
-  /* MODALES (GUÍA DE COLORES Y FICHA CLÍNICA) */
+  .scale-steps {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step-card {
+    position: relative;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fff;
+  }
+  .step-card.paterna { border-left: 5px solid var(--paterna); }
+  .step-card.materna { border-left: 5px solid var(--materna); }
+
+  .step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .step-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .step-count {
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .step-count.paterna { color: var(--paterna); }
+  .step-count.materna { color: var(--materna); }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+  .step-events {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ev-pill {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: var(--trauma-soft);
+    color: #881337;
+    cursor: pointer;
+  }
+  .ev-pill.neutral {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  /* MODALES */
   .modal-bg {
     position: fixed;
     inset: 0;
@@ -495,7 +542,7 @@
 </header>
 
 <main>
-  <!-- PESTAÑA 1: DIRECTORIO FAMILIAR (VISTA INICIAL CLARA Y TÁCTIL) -->
+  <!-- PESTAÑA 1: DIRECTORIO FAMILIAR -->
   <section id="view-directorio" class="view-section active">
     <div class="search-box">
       <span class="search-ico">🔍</span>
@@ -508,6 +555,7 @@
       <button class="f-chip" data-f="materna">🌿 Materna</button>
       <button class="f-chip" data-f="paterna">🔷 Paterna</button>
       <button class="f-chip" data-f="nonacido">🕊️ No nacidos / Abortos</button>
+      <button class="f-chip" data-f="infancia">👶 Bebé fallecido</button>
       <button class="f-chip" data-f="trauma">⚠️ Muertes Trágicas</button>
       <button class="f-chip" data-f="enfermedad">🩺 Enfermedad</button>
     </div>
@@ -515,7 +563,7 @@
     <div class="lineage-grid" id="directorioContainer"></div>
   </section>
 
-  <!-- PESTAÑA 2: MAPA ÁRBOL LEGIBLE (CON ENFOQUE POR RAMA Y ZOOM TÁCTIL) -->
+  <!-- PESTAÑA 2: MAPA ÁRBOL -->
   <section id="view-mapa" class="view-section">
     <div class="map-top-bar">
       <div class="lineage-switcher">
@@ -539,24 +587,10 @@
     </div>
   </section>
 
-  <!-- PESTAÑA 3: RESUMEN SISTÉMICO / DASHBOARD -->
+  <!-- PESTAÑA 3: RESUMEN EN ESCALA POR LINAJE -->
   <section id="view-resumen" class="view-section">
     <div class="kpi-row" id="kpiRow"></div>
-
-    <div class="panel-box">
-      <h3>👥 Primos y Descendencia por Generación</h3>
-      <table class="clean-table" id="genTable"></table>
-    </div>
-
-    <div class="panel-box">
-      <h3>🕯️ Eventos Traumáticos y Excluidos por Rama</h3>
-      <table class="clean-table" id="traumaTable"></table>
-    </div>
-
-    <div class="panel-box">
-      <h3>📌 Registro Detallado para Constelación</h3>
-      <div id="eventsList"></div>
-    </div>
+    <div id="scaleContainer"></div>
   </section>
 </main>
 
@@ -590,8 +624,8 @@
       <div class="leg-row"><span class="leg-circle" style="background:var(--male);"></span><span><strong>Punto Azul:</strong> Hombre / Niño</span></div>
       <div class="leg-row"><span class="leg-circle" style="background:var(--female);"></span><span><strong>Punto Rosa:</strong> Mujer / Niña</span></div>
       <div class="leg-row"><span class="leg-circle" style="background:var(--unspec);"></span><span><strong>Punto Morado:</strong> Bebé / Sexo no especificado</span></div>
-      <div class="leg-row"><span class="leg-swatch" style="border:2px dashed var(--deceased); background:#f8fafc;"></span><span><strong>Borde punteado + ✝:</strong> Fallecido / No nacido / Aborto</span></div>
-      <div class="leg-row"><span class="leg-swatch" style="background:var(--trauma-soft); border:1px solid #fecdd3;"></span><span><strong>Fondo rosado suave:</strong> Evento traumático o pérdida gestacional</span></div>
+      <div class="leg-row"><span class="leg-swatch" style="border:2px dashed var(--deceased); background:#f8fafc;"></span><span><strong>Borde punteado + ✝:</strong> Fallecido / No nacido</span></div>
+      <div class="leg-row"><span class="leg-swatch" style="background:var(--trauma-soft); border:1px solid #fecdd3;"></span><span><strong>Fondo rosado suave:</strong> Evento traumático, pérdida gestacional o infancia</span></div>
     </div>
     <button class="primary-btn" id="okLegendBtn">Entendido</button>
   </div>
@@ -623,7 +657,7 @@
 const FAMILY_DATA = {
   materna: {
     id: 'mat-root', pos: 'Abuelos', name: 'Diomedez ✝ y Josefina ✝', rel: 'Abuelos Maternos', gender: 'U', status: 'Fallecidos', parent: 'Origen Materno',
-    note: 'Abuelos maternos fallecidos. 12 hijos registrados (con bebé no nacida en posición 10).',
+    note: 'Abuelos maternos fallecidos. 12 gestaciones/hijos registrados (11 nacidos vivos + 1 bebé niña no nacida en posición 10).',
     children: [
       { id: 'm-1', pos: '1', name: 'Hilda', rel: 'Tía materna (1ª hija)', gender: 'F', status: 'Vivo', parent: 'Diomedez y Josefina', children: [
         { id: 'm-1-1', pos: '1.1', name: 'Amparo', rel: 'Prima hermana', gender: 'F', status: 'Vivo', parent: 'Hilda', children: [
@@ -633,12 +667,12 @@ const FAMILY_DATA = {
           { id: 'm-1-1-2', pos: '1.1.2', name: 'Cristhian', rel: 'Sobrino segundo', gender: 'M', status: 'Vivo', parent: 'Amparo' }
         ]}
       ]},
-      { id: 'm-2', pos: '2', name: 'Rosalba', rel: 'Tía materna (2ª hija)', gender: 'F', status: 'Vivo', parent: 'Diomedez y Josefina', traumaType: 'nonacido', note: 'Tuvo 2 abortos. Tres de sus hijos fallecieron prematuramente.', children: [
-        { id: 'm-2-a1', pos: '2.0a', name: 'Bebé no nacido 1 (Aborto)', rel: 'Pérdida gestacional', gender: 'U', status: 'Fallecido', parent: 'Rosalba', traumaType: 'nonacido', note: 'Primer aborto de Rosalba.' },
-        { id: 'm-2-a2', pos: '2.0b', name: 'Bebé no nacido 2 (Aborto)', rel: 'Pérdida gestacional', gender: 'U', status: 'Fallecido', parent: 'Rosalba', traumaType: 'nonacido', note: 'Segundo aborto de Rosalba.' },
+      { id: 'm-2', pos: '2', name: 'Rosalba', rel: 'Tía materna (2ª hija)', gender: 'F', status: 'Vivo', parent: 'Diomedez y Josefina', note: 'Tuvo 2 abortos. Tres de sus hijos nacidos fallecieron prematuramente.', children: [
+        { id: 'm-2-a1', pos: '2.0a', name: 'Bebé no nacido 1 (Aborto)', rel: 'Pérdida gestacional (Abuela Rosalba)', gender: 'U', status: 'Fallecido', parent: 'Rosalba', traumaType: 'nonacido', note: 'Primer aborto de la tía Rosalba.' },
+        { id: 'm-2-a2', pos: '2.0b', name: 'Bebé no nacido 2 (Aborto)', rel: 'Pérdida gestacional (Abuela Rosalba)', gender: 'U', status: 'Fallecido', parent: 'Rosalba', traumaType: 'nonacido', note: 'Segundo aborto de la tía Rosalba.' },
         { id: 'm-2-1', pos: '2.1', name: 'Chavela', rel: 'Prima hermana', gender: 'F', status: 'Fallecido', parent: 'Rosalba', traumaType: 'enfermedad', note: 'Fallecida por enfermedad. Tuvo 2 abortos.', children: [
-          { id: 'm-2-1-a1', pos: '2.1.0a', name: 'Bebé no nacido 1 (Aborto)', rel: 'Pérdida gestacional', gender: 'U', status: 'Fallecido', parent: 'Chavela', traumaType: 'nonacido', note: 'Primer aborto de Chavela.' },
-          { id: 'm-2-1-a2', pos: '2.1.0b', name: 'Bebé no nacido 2 (Aborto)', rel: 'Pérdida gestacional', gender: 'U', status: 'Fallecido', parent: 'Chavela', traumaType: 'nonacido', note: 'Segundo aborto de Chavela.' },
+          { id: 'm-2-1-a1', pos: '2.1.0a', name: 'Bebé no nacido 1 (Aborto)', rel: 'Pérdida gestacional (Chavela)', gender: 'U', status: 'Fallecido', parent: 'Chavela', traumaType: 'nonacido', note: 'Primer aborto de la prima Chavela.' },
+          { id: 'm-2-1-a2', pos: '2.1.0b', name: 'Bebé no nacido 2 (Aborto)', rel: 'Pérdida gestacional (Chavela)', gender: 'U', status: 'Fallecido', parent: 'Chavela', traumaType: 'nonacido', note: 'Segundo aborto de la prima Chavela.' },
           { id: 'm-2-1-1', pos: '2.1.1', name: 'Alison', rel: 'Sobrina segunda', gender: 'F', status: 'Vivo', parent: 'Chavela' },
           { id: 'm-2-1-2', pos: '2.1.2', name: 'Kenny', rel: 'Sobrina segunda', gender: 'F', status: 'Vivo', parent: 'Chavela' },
           { id: 'm-2-1-3', pos: '2.1.3', name: 'Yeison', rel: 'Sobrino segundo', gender: 'M', status: 'Vivo', parent: 'Chavela' }
@@ -680,8 +714,8 @@ const FAMILY_DATA = {
           { id: 'm-6-1-1', pos: '6.1.1', name: 'Niña (Hija de Adriana)', rel: 'Sobrina segunda', gender: 'F', status: 'Vivo', parent: 'Adriana' },
           { id: 'm-6-1-2', pos: '6.1.2', name: 'Niño (Hijo de Adriana)', rel: 'Sobrino segundo', gender: 'M', status: 'Vivo', parent: 'Adriana' }
         ]},
-        { id: 'm-6-2', pos: '6.2', name: 'Deisy', rel: 'Prima hermana', gender: 'F', status: 'Vivo', parent: 'Omaria', traumaType: 'nonacido', note: 'Tuvo un aborto provocado.', children: [
-          { id: 'm-6-2-a1', pos: '6.2.0a', name: 'Bebé no nacido (Aborto provocado)', rel: 'Pérdida gestacional', gender: 'U', status: 'Fallecido', parent: 'Deisy', traumaType: 'nonacido', note: 'Aborto provocado de Deisy.' }
+        { id: 'm-6-2', pos: '6.2', name: 'Deisy', rel: 'Prima hermana', gender: 'F', status: 'Vivo', parent: 'Omaria', note: 'Tuvo un aborto provocado.', children: [
+          { id: 'm-6-2-a1', pos: '6.2.0a', name: 'Bebé no nacido (Aborto provocado)', rel: 'Pérdida gestacional (Deisy)', gender: 'U', status: 'Fallecido', parent: 'Deisy', traumaType: 'nonacido', note: 'Aborto provocado de la prima Deisy.' }
         ]},
         { id: 'm-6-3', pos: '6.3', name: 'Jefferson', rel: 'Primo hermano', gender: 'M', status: 'Vivo', parent: 'Omaria' },
         { id: 'm-6-4', pos: '6.4', name: 'Ronbinson', rel: 'Primo hermano', gender: 'M', status: 'Vivo', parent: 'Omaria' }
@@ -695,12 +729,12 @@ const FAMILY_DATA = {
         { id: 'm-9-2', pos: '9.2', name: 'Liliana', rel: 'Prima hermana', gender: 'F', status: 'Vivo', parent: 'Luis' },
         { id: 'm-9-3', pos: '9.3', name: 'Alejandro', rel: 'Primo hermano', gender: 'M', status: 'Vivo', parent: 'Luis' }
       ]},
-      { id: 'm-10', pos: '10', name: 'Bebé no nacida (Niña)', rel: 'Tía materna no nacida (10ª)', gender: 'F', status: 'Fallecido', parent: 'Diomedez y Josefina', traumaType: 'nonacido', note: 'Bebé niña no nacida ubicada justo antes de Edilia (posición 10).' },
-      { id: 'm-11', pos: '11', name: 'Edilia', rel: 'Madre de Alejandra (11ª hija)', gender: 'F', status: 'Vivo', parent: 'Diomedez y Josefina', note: 'Madre de Alejandra (lugar 11 tras la hermana no nacida).', children: [
+      { id: 'm-10', pos: '10', name: 'Bebé no nacida (Niña)', rel: 'Tía materna no nacida (10ª gestación)', gender: 'F', status: 'Fallecido', parent: 'Diomedez y Josefina', traumaType: 'nonacido', note: 'Bebé niña no nacida de los abuelos maternos, ubicada justo antes de Edilia (posición 10).' },
+      { id: 'm-11', pos: '11', name: 'Edilia', rel: 'Madre de Alejandra (11ª gestación)', gender: 'F', status: 'Vivo', parent: 'Diomedez y Josefina', note: 'Madre de Alejandra (lugar 11 tras la hermana no nacida).', children: [
         { id: 'm-11-1', pos: '11.1', name: 'Snaider', rel: 'Hermano mayor', gender: 'M', status: 'Vivo', parent: 'Edilia' },
         { id: 'm-11-2', pos: '11.2', name: 'Alejandra ★ YO', rel: 'Consultante (Núcleo Central)', gender: 'F', status: 'Vivo', parent: 'Edilia y Adolfo', isYo: true, note: 'Consultante.' }
       ]},
-      { id: 'm-12', pos: '12', name: 'Marina', rel: 'Tía materna (12ª hija)', gender: 'F', status: 'Vivo', parent: 'Diomedez y Josefina', children: [
+      { id: 'm-12', pos: '12', name: 'Marina', rel: 'Tía materna (12ª gestación)', gender: 'F', status: 'Vivo', parent: 'Diomedez y Josefina', children: [
         { id: 'm-12-1', pos: '12.1', name: 'Jessica', rel: 'Prima hermana', gender: 'F', status: 'Vivo', parent: 'Marina', children: [
           { id: 'm-12-1-1', pos: '12.1.1', name: 'Ahsley', rel: 'Sobrina segunda', gender: 'F', status: 'Vivo', parent: 'Jessica' },
           { id: 'm-12-1-2', pos: '12.1.2', name: 'Dalia', rel: 'Sobrina segunda', gender: 'F', status: 'Vivo', parent: 'Jessica' }
@@ -713,7 +747,7 @@ const FAMILY_DATA = {
   },
   paterna: {
     id: 'pat-root', pos: 'Abuelos', name: 'Gonzaga ✝ y Consuelo ✝', rel: 'Abuelos Paternos', gender: 'U', status: 'Fallecidos', parent: 'Origen Paterno',
-    note: 'Abuelos paternos fallecidos. 11 gestaciones/hijos registrados (bebé no nacido en posición 2).',
+    note: 'Abuelos paternos fallecidos. 11 gestaciones registradas (10 hijos nacidos vivos + 1 bebé no nacido en posición 2).',
     children: [
       { id: 'p-1', pos: '1', name: 'Maria Helena', rel: 'Tía paterna (1ª hija)', gender: 'F', status: 'Vivo', parent: 'Gonzaga y Consuelo', children: [
         { id: 'p-1-1', pos: '1.1', name: 'Sandra', rel: 'Prima hermana', gender: 'F', status: 'Vivo', parent: 'Maria Helena', children: [
@@ -725,11 +759,11 @@ const FAMILY_DATA = {
           { id: 'p-1-3-2', pos: '1.3.2', name: 'Emir', rel: 'Sobrino segundo', gender: 'M', status: 'Vivo', parent: 'Carolina' }
         ]}
       ]},
-      { id: 'p-2', pos: '2', name: 'Bebé no nacido (Paterno)', rel: 'Tío/a paterno/a no nacido/a (2°)', gender: 'U', status: 'Fallecido', parent: 'Gonzaga y Consuelo', traumaType: 'nonacido', note: 'Bebé no nacido en la posición 2 de los hijos de los abuelos paternos.' },
+      { id: 'p-2', pos: '2', name: 'Bebé no nacido (Aborto de abuela Consuelo)', rel: 'Tío/a paterno/a no nacido/a (2ª gestación)', gender: 'U', status: 'Fallecido', parent: 'Gonzaga y Consuelo', traumaType: 'nonacido', note: 'Único aborto / bebé no nacido de la abuela paterna Consuelo (posición 2).' },
       { id: 'p-3', pos: '3', name: 'Omar', rel: 'Tío paterno (3° hijo)', gender: 'M', status: 'Fallecido', parent: 'Gonzaga y Consuelo', traumaType: 'trauma', note: 'Fallecido — muerte violenta (asesinado).' },
       { id: 'p-4', pos: '4', name: 'Ricardo', rel: 'Tío paterno (4° hijo)', gender: 'M', status: 'Vivo', parent: 'Gonzaga y Consuelo', children: [
         { id: 'p-4-1', pos: '4.1', name: 'Angela', rel: 'Prima hermana', gender: 'F', status: 'Vivo', parent: 'Ricardo' },
-        { id: 'p-4-2', pos: '4.2', name: 'Bebé fallecido (Hijo/a de Ricardo)', rel: 'Primo/a hermano/a', gender: 'U', status: 'Fallecido', parent: 'Ricardo', traumaType: 'nonacido', note: 'Bebé fallecido en infancia.' }
+        { id: 'p-4-2', pos: '4.2', name: 'Bebé nacido fallecido (Hijo/a de Ricardo)', rel: 'Primo/a hermano/a (Fallecido en infancia)', gender: 'U', status: 'Fallecido', parent: 'Ricardo', traumaType: 'infancia', note: 'Nació vivo y falleció siendo bebé (mortalidad infantil, no aborto).' }
       ]},
       { id: 'p-5', pos: '5', name: 'Aura', rel: 'Tía paterna (5ª hija)', gender: 'F', status: 'Vivo', parent: 'Gonzaga y Consuelo', children: [
         { id: 'p-5-1', pos: '5.1', name: 'Anderson', rel: 'Primo hermano', gender: 'M', status: 'Vivo', parent: 'Aura', children: [
@@ -864,7 +898,7 @@ function renderDirectorio() {
         <div class="lineage-banner materna">
           <div>
             <h2>🌿 Familia Materna</h2>
-            <p>Abuelos: Diomedez ✝ y Josefina ✝ (12 hijos)</p>
+            <p>Abuelos: Diomedez ✝ y Josefina ✝ (11 nacidos + 1 no nacida)</p>
           </div>
         </div>
         <div class="lineage-subbar">
@@ -882,7 +916,7 @@ function renderDirectorio() {
         <div class="lineage-banner paterna">
           <div>
             <h2>🔷 Familia Paterna</h2>
-            <p>Abuelos: Gonzaga ✝ y Consuelo ✝ (11 hijos)</p>
+            <p>Abuelos: Gonzaga ✝ y Consuelo ✝ (10 nacidos + 1 no nacido)</p>
           </div>
         </div>
         <div class="lineage-subbar">
@@ -950,7 +984,7 @@ document.getElementById('jumpToMapBtn').addEventListener('click', () => {
   setTimeout(() => focusNodeById(currentNode.id, 1.15), 70);
 });
 
-// VISTA 2: MAPA ÁRBOL LEGIBLE (UN LINAJE A LA VEZ PARA MÁXIMA CLARIDAD EN MÓVIL)
+// VISTA 2: MAPA ÁRBOL
 let zoom = 0.85, tx = 20, ty = 20, mapSize = { w: 1600, h: 750 };
 
 function drawLineageMap() {
@@ -1064,7 +1098,6 @@ document.getElementById('zIn').addEventListener('click', () => { zoom = Math.min
 document.getElementById('zOut').addEventListener('click', () => { zoom = Math.max(0.2, zoom / 1.25); updateTransform(); });
 document.getElementById('zFit').addEventListener('click', fitAllMap);
 
-// PINCH-TO-ZOOM Y ARRASTRE TÁCTIL
 const vpEl = document.getElementById('mapViewport');
 let drag = false, sx = 0, sy = 0, pDist = 0, pZoom = 1;
 vpEl.addEventListener('mousedown', e => { drag = true; sx = e.clientX - tx; sy = e.clientY - ty; });
@@ -1093,58 +1126,171 @@ vpEl.addEventListener('touchmove', e => {
 }, { passive: true });
 vpEl.addEventListener('touchend', () => { drag = false; pDist = 0; });
 
-// VISTA 3: RESUMEN SISTÉMICO
+// VISTA 3: RESUMEN EN ESCALA POR LINAJE (CLARIDAD CLÍNICA)
 function renderResumen() {
-  const nodes = ALL_NODES.filter(n => n.id !== 'mat-root' && n.id !== 'pat-root' && n.id !== 'p-11-1');
-  const mat = nodes.filter(n => n.lineage === 'materna');
-  const pat = nodes.filter(n => n.lineage === 'paterna');
-  const nnMat = mat.filter(n => n.traumaType === 'nonacido').length;
-  const nnPat = pat.filter(n => n.traumaType === 'nonacido').length;
-  const trMat = mat.filter(n => n.traumaType === 'trauma' || n.traumaType === 'enfermedad').length;
-  const trPat = pat.filter(n => n.traumaType === 'trauma' || n.traumaType === 'enfermedad').length;
+  const matNodes = ALL_NODES.filter(n => n.lineage === 'materna' && n.id !== 'mat-root');
+  const patNodes = ALL_NODES.filter(n => n.lineage === 'paterna' && n.id !== 'pat-root' && n.id !== 'p-11-1');
+
+  const countBorn = (arr, d) => arr.filter(n => n.depth === d && n.traumaType !== 'nonacido').length;
+  const countLiving = (arr, d) => arr.filter(n => n.depth === d && n.traumaType !== 'nonacido' && !n.status.includes('Fallecid')).length;
+
+  // Totales precisos separados
+  const patBornTotal = 2 + patNodes.filter(n => n.traumaType !== 'nonacido').length; // Abuelos + nacidos
+  const matBornTotal = 2 + matNodes.filter(n => n.traumaType !== 'nonacido').length; // Abuelos + nacidos
 
   document.getElementById('kpiRow').innerHTML = `
-    <div class="kpi-box"><div class="kpi-lbl">Total Integrantes</div><div class="kpi-val">${nodes.length + 4}</div><div class="kpi-hint">Incluye 4 abuelos</div></div>
-    <div class="kpi-box"><div class="kpi-lbl">Núcleos Familiares</div><div class="kpi-val">23</div><div class="kpi-hint">12 maternos · 11 paternos</div></div>
-    <div class="kpi-box"><div class="kpi-lbl">No Nacidos / Abortos</div><div class="kpi-val" style="color:var(--trauma)">${nnMat + nnPat}</div><div class="kpi-hint">${nnMat} materna · ${nnPat} paterna</div></div>
-    <div class="kpi-box"><div class="kpi-lbl">Muertes Prematuras</div><div class="kpi-val" style="color:var(--trauma)">${trMat + trPat}</div><div class="kpi-hint">${trMat} materna · ${trPat} paterna</div></div>
+    <div class="kpi-box">
+      <div class="kpi-lbl">Personas Nacidas</div>
+      <div class="kpi-val">${patBornTotal + matBornTotal}</div>
+      <div class="kpi-hint">${patBornTotal} paterna · ${matBornTotal} materna</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-lbl">Abortos / No Nacidos</div>
+      <div class="kpi-val" style="color:var(--trauma)">7</div>
+      <div class="kpi-hint"><strong>1</strong> paterna · <strong>6</strong> materna</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-lbl">Bebé Fallecido (Nacido)</div>
+      <div class="kpi-val" style="color:var(--trauma)">1</div>
+      <div class="kpi-hint">Hijo/a del tío Ricardo (paterna)</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-lbl">Muertes Prematuras</div>
+      <div class="kpi-val" style="color:var(--trauma)">8</div>
+      <div class="kpi-hint">2 paterna · 6 materna</div>
+    </div>
   `;
 
-  const cg = (arr, d) => arr.filter(n => n.depth === d && n.traumaType !== 'nonacido').length;
-  document.getElementById('genTable').innerHTML = `
-    <thead><tr><th>Generación</th><th class="r-num" style="color:var(--materna)">🌿 Materna</th><th class="r-num" style="color:var(--paterna)">🔷 Paterna</th><th class="r-num">Total</th></tr></thead>
-    <tbody>
-      <tr><td>Abuelos</td><td class="r-num">2</td><td class="r-num">2</td><td class="r-num">4</td></tr>
-      <tr><td>Tíos/as y Padres (nacidos)</td><td class="r-num">${cg(mat,1)}</td><td class="r-num">${cg(pat,1)}</td><td class="r-num">${cg(mat,1)+cg(pat,1)}</td></tr>
-      <tr><td>Primos Hermanos (+ hermanos)</td><td class="r-num">${cg(mat,2)}</td><td class="r-num">${cg(pat,2)}</td><td class="r-num">${cg(mat,2)+cg(pat,2)}</td></tr>
-      <tr><td>Sobrinos Segundos</td><td class="r-num">${cg(mat,3)}</td><td class="r-num">${cg(pat,3)}</td><td class="r-num">${cg(mat,3)+cg(pat,3)}</td></tr>
-      <tr><td>Sobrinos Nietos Segundos</td><td class="r-num">${cg(mat,4)}</td><td class="r-num">${cg(pat,4)}</td><td class="r-num">${cg(mat,4)+cg(pat,4)}</td></tr>
-    </tbody>
-  `;
+  function buildEventPills(nodesList) {
+    if (!nodesList.length) return '';
+    return `
+      <div class="step-events">
+        ${nodesList.map(ev => `
+          <div class="ev-pill" onclick="showPerson('${ev.id}')">
+            <span><strong>${ev.pos} · ${ev.name}:</strong> ${ev.note}</span>
+            <span>›</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
 
-  document.getElementById('traumaTable').innerHTML = `
-    <thead><tr><th>Evento Sistémico</th><th class="r-num" style="color:var(--materna)">🌿 Materna</th><th class="r-num" style="color:var(--paterna)">🔷 Paterna</th><th class="r-num" style="color:var(--trauma)">Total</th></tr></thead>
-    <tbody>
-      <tr><td>Hijos no nacidos (Tíos/as)</td><td class="r-num">1</td><td class="r-num">1</td><td class="r-num">2</td></tr>
-      <tr><td>Abortos espontáneos / provocados</td><td class="r-num">5</td><td class="r-num">0</td><td class="r-num">5</td></tr>
-      <tr><td>Bebé fallecido en infancia</td><td class="r-num">0</td><td class="r-num">1</td><td class="r-num">1</td></tr>
-      <tr><td>Muertes violentas (Asesinato)</td><td class="r-num">2</td><td class="r-num">1</td><td class="r-num">3</td></tr>
-      <tr><td>Accidentes automovilísticos</td><td class="r-num">2</td><td class="r-num">0</td><td class="r-num">2</td></tr>
-      <tr><td>Muertes por enfermedad</td><td class="r-num">2</td><td class="r-num">1</td><td class="r-num">3</td></tr>
-    </tbody>
-  `;
+  // ESCALA PATERNA
+  const patGen1Events = patNodes.filter(n => n.depth === 1 && n.traumaType);
+  const patGen2Events = patNodes.filter(n => n.depth === 2 && n.traumaType);
+  const patTiosBorn = countBorn(patNodes, 1); // 10 nacidos (incluye a Adolfo)
+  const patPrimosBorn = countBorn(patNodes, 2); // 10 nacidos (incluye bebé de Ricardo que nació y murió)
+  const patSob2 = countBorn(patNodes, 3); // 7
 
-  document.getElementById('eventsList').innerHTML = nodes.filter(n => n.traumaType).map(ev => `
-    <div class="p-card ${ev.lineage} has-trauma" style="margin-bottom:8px;" onclick="showPerson('${ev.id}')">
-      <div class="p-left">
-        <span class="p-pos">${ev.pos}</span>
-        <div class="p-info">
-          <div class="p-name">${ev.name}</div>
-          <div class="p-rel">${ev.lineage === 'materna' ? '🌿 Materna' : '🔷 Paterna'} · ${ev.note}</div>
+  const paternaHTML = `
+    <div class="scale-section">
+      <div class="scale-header paterna">
+        <h3>🔷 Escala del Linaje Paterno</h3>
+        <p>Descendencia de Gonzaga ✝ y Consuelo ✝ · ${patBornTotal} nacidos + 1 no nacido</p>
+      </div>
+      <div class="scale-steps">
+        <div class="step-card paterna">
+          <div class="step-top">
+            <span class="step-badge">1ª Generación · Abuelos</span>
+            <span class="step-count paterna">2 abuelos (fallecidos)</span>
+          </div>
+          <p class="step-desc"><strong>Gonzaga ✝ y Consuelo ✝</strong>. Tuvieron 11 gestaciones: <strong>10 hijos nacidos vivos</strong> y <strong>1 único aborto / bebé no nacido</strong>.</p>
+        </div>
+
+        <div class="step-card paterna">
+          <div class="step-top">
+            <span class="step-badge">2ª Generación · Padre y Tíos/as</span>
+            <span class="step-count paterna">${patTiosBorn} nacidos (${countLiving(patNodes,1)} vivos, 1 fallecido) + 1 no nacido</span>
+          </div>
+          <p class="step-desc">9 tíos/as nacidos + tu papá <strong>Adolfo</strong> (10 nacidos en total). En esta generación hubo 1 aborto de la abuela Consuelo y 1 muerte violenta.</p>
+          ${buildEventPills(patGen1Events)}
+        </div>
+
+        <div class="step-card paterna">
+          <div class="step-top">
+            <span class="step-badge">3ª Generación · Primos Hermanos</span>
+            <span class="step-count paterna">${patPrimosBorn} primos nacidos (${countLiving(patNodes,2)} vivos, 2 fallecidos)</span>
+          </div>
+          <p class="step-desc">Total de <strong>${patPrimosBorn} primos hermanos nacidos vivos</strong> en la rama paterna (sin contar a Alejandra). Aquí se registra el bebé de tu tío Ricardo que nació y falleció en infancia, y la prima Paula.</p>
+          ${buildEventPills(patGen2Events)}
+        </div>
+
+        <div class="step-card paterna">
+          <div class="step-top">
+            <span class="step-badge">4ª Generación · Sobrinos Segundos</span>
+            <span class="step-count paterna">${patSob2} sobrinos segundos</span>
+          </div>
+          <p class="step-desc">Hijos de tus primos paternos: Danilo, Sofia, Emir, el bebé de Anderson, los 2 hijos de Jenny y los mellizos de Cesar (todos vivos).</p>
         </div>
       </div>
     </div>
-  `).join('');
+  `;
+
+  // ESCALA MATERNA
+  const matGen1Events = matNodes.filter(n => n.depth === 1 && n.traumaType);
+  const matGen2Events = matNodes.filter(n => n.depth === 2 && n.traumaType);
+  const matGen3Events = matNodes.filter(n => n.depth === 3 && n.traumaType);
+
+  const matTiosBorn = countBorn(matNodes, 1); // 11 nacidos (incluye a Edilia)
+  const matPrimosAll = countBorn(matNodes, 2); // 25 nacidos (23 primos + Alejandra y Snaider)
+  const matPrimosOnly = matPrimosAll - 2; // 23 primos hermanos + 2 hermanos (Alejandra y Snaider)
+  const matSob2 = countBorn(matNodes, 3); // 14
+  const matSobNietos = countBorn(matNodes, 4); // 2
+
+  const maternaHTML = `
+    <div class="scale-section">
+      <div class="scale-header materna">
+        <h3>🌿 Escala del Linaje Materno</h3>
+        <p>Descendencia de Diomedez ✝ y Josefina ✝ · ${matBornTotal} nacidos + 6 no nacidos</p>
+      </div>
+      <div class="scale-steps">
+        <div class="step-card materna">
+          <div class="step-top">
+            <span class="step-badge">1ª Generación · Abuelos</span>
+            <span class="step-count materna">2 abuelos (fallecidos)</span>
+          </div>
+          <p class="step-desc"><strong>Diomedez ✝ y Josefina ✝</strong>. Tuvieron 12 gestaciones: <strong>11 hijos nacidos vivos</strong> y <strong>1 bebé niña no nacida</strong> (posición 10, justo antes de tu mamá Edilia).</p>
+        </div>
+
+        <div class="step-card materna">
+          <div class="step-top">
+            <span class="step-badge">2ª Generación · Madre y Tíos/as</span>
+            <span class="step-count materna">${matTiosBorn} nacidos (${countLiving(matNodes,1)} vivos, 1 fallecido) + 1 no nacida</span>
+          </div>
+          <p class="step-desc">10 tíos/as nacidos + tu mamá <strong>Edilia</strong> (11 nacidos en total). Eventos en esta generación:</p>
+          ${buildEventPills(matGen1Events)}
+        </div>
+
+        <div class="step-card materna">
+          <div class="step-top">
+            <span class="step-badge">3ª Generación · Primos Hermanos y Hermanos</span>
+            <span class="step-count materna">${matPrimosOnly} primos + 2 hermanos (${countLiving(matNodes,2)} vivos, 4 fallecidos) + 2 abortos</span>
+          </div>
+          <p class="step-desc"><strong>${matPrimosOnly} primos hermanos nacidos</strong> + <strong>Snaider y Alejandra</strong>. En esta generación hubo 2 abortos de la tía Rosalba y 4 fallecimientos prematuros:</p>
+          ${buildEventPills(matGen2Events)}
+        </div>
+
+        <div class="step-card materna">
+          <div class="step-top">
+            <span class="step-badge">4ª Generación · Sobrinos Segundos</span>
+            <span class="step-count materna">${matSob2} sobrinos segundos + 3 abortos</span>
+          </div>
+          <p class="step-desc"><strong>${matSob2} sobrinos segundos nacidos vivos</strong> (hijos de tus primos maternos). Además se registran 3 pérdidas gestacionales en esta generación (2 abortos de Chavela y 1 de Deisy):</p>
+          ${buildEventPills(matGen3Events)}
+        </div>
+
+        <div class="step-card materna">
+          <div class="step-top">
+            <span class="step-badge">5ª Generación · Sobrinos Nietos Segundos</span>
+            <span class="step-count materna">${matSobNietos} sobrinos nietos</span>
+          </div>
+          <p class="step-desc">Nietos de tus primos maternos: <strong>Tiago</strong> (hijo de David) y el <strong>hijo de Natalia</strong>.</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('scaleContainer').innerHTML = paternaHTML + maternaHTML;
 }
 
 renderDirectorio();
